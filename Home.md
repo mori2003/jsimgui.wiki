@@ -1,7 +1,29 @@
 Welcome to the jsimgui wiki!
 
 # Integration
-TODO!
+```js
+import { ImGui, ImGuiImplWeb } from "@mori2003/jsimgui";
+
+const myCanvas = document.querySelector("#your-canvas");
+
+await ImGuiImplWeb.Init({
+    canvas: myCanvas
+});
+
+function frame() {
+    ImGuiImplWeb.BeginRender();
+
+    ImGui.Begin("New Window");
+    ImGui.Text("Hello from JS!");
+    ImGui.End();
+
+    // Render your scene...
+
+    ImGuiImplWeb.EndRender();
+    requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+```
 
 # Images
 
