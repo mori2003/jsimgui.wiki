@@ -9,3 +9,23 @@ TODO
 
 # Fonts
 TODO
+
+# API Notes
+### Arrays
+
+Arrays are modified in-place when passed as arguments. Single-sized arrays are also used for references:
+
+```js
+const color = [0.2, 0.8, 0.5];
+ImGui.ColorEdit3("BackgroundColor", color); // Modifies the color array.
+const isVisible = [true];
+ImGui.Checkbox("Show Window", isVisible); // Modifies isVisible[0].
+```
+
+### Enums
+
+Enums names have been shortened, e.g. `ImGuiWindowFlags_None` as `ImGui.WindowFlags.None`. They are accessible in the exported `ImGui` object. 
+
+```js
+ImGui.SetNextWindowPos(new ImVec2(10, 10), ImGui.Cond.Once);
+```
