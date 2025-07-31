@@ -4,6 +4,6 @@ Welcome to the jsimgui wiki!
 
 # Images
 
-## Test
+## Load Image using HTMLImageElement
 
 # Fonts
