@@ -1,14 +1,22 @@
 Welcome to the jsimgui wiki!
 
 # Integration
-TODO
+TODO!
 
 # Images
 
 ## Load Image using HTMLImageElement
+```js
+const myId = ImGuiImplWeb.LoadTexture(); // Get an ID
+const myImg = new Image();
+myImg.src = "..." // Some url to an image
+myImg.onload = () => {
+    ImGuiImplWeb.LoadTexture(myImg, myId); 
+}
+```
 
 # Fonts
-TODO
+TODO!
 
 # API Notes
 ### Arrays
