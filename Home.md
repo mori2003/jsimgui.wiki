@@ -1,4 +1,4 @@
-Welcome to the jsimgui wiki!
+Welcome to the jsimgui wiki! This is very WIP.
 
 # Integration
 ```js
@@ -35,6 +35,18 @@ myImg.src = "..." // Some url to an image
 myImg.onload = () => {
     ImGuiImplWeb.LoadTexture(myImg, myId); 
 }
+```
+Then use the id to display it:
+```js
+ImGui.Image(new ImTextureRef(myId), new ImVec2(100, 100))
+```
+
+## Load Image using Array
+```js
+const myId = ImGuiImplWeb.LoadTexture(
+    new Uint8Array([255, 0, 0, 255]),
+    { width: 1, height: 1} // Need to be specified if using an array
+);
 ```
 
 # Fonts
