@@ -1,47 +1,111 @@
-Welcome to the jsimgui wiki! This is very WIP.
+Welcome to the jsimgui wiki! This page is work in progress for the upcoming v0.6.0 release.
 
-# Integration
+# Getting Started
+
+## Installation
+
+You can add jsimgui to your project using your favorite package manager. Packages are available on JSR and npm:
+
+```bash
+npm add @mori2003/jsimgui
+bun add @mori2003/jsimgui
+deno add @mori2003/jsimgui
+```
+
+Alternatively, you can also use a CDN like esm.sh to directly import it:
+
+```js
+import { ImGui, ImGuiImplWeb } from "https://esm.sh/@mori2003/jsimgui";
+```
+
+## Integration
+
+You have to call `ImGuiImplWeb.Init(...)` before using any other functions.
+
+
 ```js
 import { ImGui, ImGuiImplWeb } from "@mori2003/jsimgui";
 
-const myCanvas = document.querySelector("#your-canvas");
-
 await ImGuiImplWeb.Init({
-    canvas: myCanvas
+    canvas: myCanvas,
+    // device: myGPUDevice, // Required for WebGPU
 });
 
-function frame() {
+function render() {
     ImGuiImplWeb.BeginRender();
 
-    ImGui.Begin("New Window");
-    ImGui.Text("Hello from JS!");
+    ImGui.Begin("My Window");
+    ImGui.Text("Hello, world!");
     ImGui.End();
 
     // Render your scene...
 
     ImGuiImplWeb.EndRender();
-    requestAnimationFrame(frame);
+    // ImGuiImplWeb.EndRender(myPassEncoder); passing a GPURenderPassEncoder is required for WebGPU
+
+
+    requestAnimationFrame(render);
 }
-requestAnimationFrame(frame);
+
+requestAnimationFrame(render);
+```
+
+You can specify a few options in the `Init` function.
+
+```js
+await ImGuiImplWeb.Init({
+    canvas: myCanvas,
+    device: myGPUDevice, // Required for WebGPU
+    backend: "webgl", // (optional) this is most likely already inferred from the canvas
+    fontLoader: "truetype", // (optional) you can choose between `truetype` and `freetype`
+    enableDemos: true, // (optional) enables the Dear ImGui demo windows.
+    loaderPath: "...", // (optional) you can specify a custom path to the emscripten loader script.
+});
 ```
 
 # Images
 
+Image loading and updating is done using the `ImGuiImplWeb.LoadTexture()` function. There are multiple ways to use this:
+
+```js
+const myId = ImGuiImplWeb.LoadTexture(); // Simply get an ID. This will load an `invisible` texture.
+
+const myId = ImGuiImplWeb.LoadTexture(myHtmlImg);
+
+const myId = ImGuiImplWeb.LoadTexture(myU8Array, { width: ..., height: ...});
+```
+
+Then you can display the image like so:
+
+```js
+ImGui.Image(new ImTextureRef(myId), new ImVec2(100, 100));
+```
+
+For updating an existing image/texture, you simply pass the same `ImTextureID` to the `LoadTexture` function:
+
+```js
+ImGuiImplWeb.LoadTexture(myNewImg, { id: myId });
+```
+
 ## Load Image using HTMLImageElement
+
+To load an image from an `HTMLImageElement`:
+
 ```js
 const myId = ImGuiImplWeb.LoadTexture(); // Get an ID
+
 const myImg = new Image();
-myImg.src = "..." // Some url to an image
+myImg.src = "..." // Some URL to an image
 myImg.onload = () => {
-    ImGuiImplWeb.LoadTexture(myImg, myId); 
+    // When our image is loaded, we simply update our texture
+    ImGuiImplWeb.LoadTexture(myImg, { id: myId });
 }
-```
-Then use the id to display it:
-```js
-ImGui.Image(new ImTextureRef(myId), new ImVec2(100, 100))
 ```
 
 ## Load Image using Array
+
+You can also pass an `Uint8Array` to the `LoadTexture` function:
+
 ```js
 const myId = ImGuiImplWeb.LoadTexture(
     new Uint8Array([255, 0, 0, 255]),
@@ -49,11 +113,19 @@ const myId = ImGuiImplWeb.LoadTexture(
 );
 ```
 
+## Custom Image loading
+
 # Fonts
-TODO!
+
+Custom font loading is not supported yet, but planned for the future.
+
+# INI Settings
+
+Loading and saving ini settings is not supported yet, but planned for the future.
 
 # API Notes
-### Arrays
+
+## Arrays
 
 Arrays are modified in-place when passed as arguments. Single-sized arrays are also used for references:
 
@@ -64,9 +136,9 @@ const isVisible = [true];
 ImGui.Checkbox("Show Window", isVisible); // Modifies isVisible[0].
 ```
 
-### Enums
+## Enums
 
-Enums names have been shortened, e.g. `ImGuiWindowFlags_None` as `ImGui.WindowFlags.None`. They are accessible in the exported `ImGui` object. 
+Enums names have been shortened, e.g. `ImGuiWindowFlags_None` as `ImGui.WindowFlags.None`. They are accessible in the exported `ImGui` object.
 
 ```js
 ImGui.SetNextWindowPos(new ImVec2(10, 10), ImGui.Cond.Once);
