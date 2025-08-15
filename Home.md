@@ -1,4 +1,4 @@
-Welcome to the jsimgui wiki! This page is work in progress for the upcoming v0.6.0 release.
+Welcome to the jsimgui wiki!
 
 # Getting Started
 
