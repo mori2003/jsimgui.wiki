@@ -4,7 +4,7 @@ Welcome to the jsimgui wiki!
 
 ## Installation
 
-You can add jsimgui to your project using your favorite package manager. Packages are available on JSR and npm:
+You can add jsimgui to your project using your favorite package manager. Packages are available on [JSR](https://jsr.io/@mori2003/jsimgui) and [npm](https://www.npmjs.com/package/@mori2003/jsimgui):
 
 ```bash
 npm add @mori2003/jsimgui
