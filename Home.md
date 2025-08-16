@@ -144,7 +144,22 @@ Custom font loading is not supported yet, but planned for the future.
 
 # INI Settings
 
-Loading and saving ini settings is not supported yet, but planned for the future.
+
+You can set callbacks for saving and loading the Dear ImGui INI settings via `ImGuiImplWeb.SetSaveIniSettingsFn` and `ImGuiImplWeb.SetLoadIniSettingsFn`. The save function will be called automatically whenever Dear ImGui wants to save changes (window resizing, closing, etc.). The load function will be called by `ImGuiImplWeb.Init`, so it should be set before that. Alternatively you can use the normal `ImGui.SaveIniSettingsToMemory` and `ImGui.LoadIniSettingsFromMemory` functions at any time.
+
+A short example saving to browsers local storage:
+
+```js
+ImGuiImplWeb.SetSaveIniSettingsFn((iniData) => {
+    localStorage.setItem("imgui-ini", iniData);
+});
+
+ImGuiImplWeb.SetLoadIniSettingsFn(() => {
+    return localStorage.getItem("imgui-ini");
+});
+
+await ImGuiImplWeb.Init(...);
+```
 
 # API Notes
 
