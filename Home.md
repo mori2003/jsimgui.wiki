@@ -12,7 +12,7 @@ bun add @mori2003/jsimgui
 deno add @mori2003/jsimgui
 ```
 
-Alternatively, you can also use a CDN like esm.sh to directly import it:
+Alternatively, you can also use a CDN like [esm.sh](https://esm.sh/) to directly import it:
 
 ```js
 import { ImGui, ImGuiImplWeb } from "https://esm.sh/@mori2003/jsimgui";
