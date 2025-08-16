@@ -115,6 +115,29 @@ const myId = ImGuiImplWeb.LoadTexture(
 
 ## Custom Image loading
 
+If desired it's also possible to use a custom image loading function. Use this if you require additional processing/filtering. Here an example with using linear filtering in WebGL:
+
+```js
+ImGuiImplWeb.LoadTexture(myImg, {
+    id: myId,
+    processFn: (data, options) => {
+        const gl = context;
+        const texture = ImGuiImplWeb.GetEmscriptenExports().GL.textures[options.id];
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, data);
+
+        return texture;
+    },
+});
+```
+
+<img width="123" height="142" alt="Bildschirmfoto 2025-08-16 um 13 00 58" src="https://github.com/user-attachments/assets/12850d21-d82d-4deb-b46f-6cff8ac7c171" />
+
+
 # Fonts
 
 Custom font loading is not supported yet, but planned for the future.
