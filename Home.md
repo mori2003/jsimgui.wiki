@@ -140,7 +140,58 @@ ImGuiImplWeb.LoadTexture(myImg, {
 
 # Fonts
 
-Custom font loading is not supported yet, but planned for the future.
+also see: https://github.com/ocornut/imgui/blob/master/docs/FONTS.md
+
+To load a new font (.ttf or .otf supported):
+
+```js
+const fontBuf = await (await fetch("./NotoSansCJKjp-Medium.otf")).arrayBuffer();
+
+ImGuiImplWeb.LoadFont('NotoSansCJKjp-Medium.otf', new Uint8Array(fontBuf));
+ImGui.GetIO().Fonts.AddFontFromFileTTF('NotoSansCJKjp-Medium.otf');
+```
+
+```js
+ImGui.Begin("Font")
+ImGui.Text("こんにちは！テスト");
+ImGui.End();
+```
+
+<img width="196" height="115" alt="image" src="https://github.com/user-attachments/assets/331eebe3-bcc7-4b0a-adf6-7cb9d338f2d1" />
+
+For colored emojis, you need to use the freetype font loader.
+
+```js
+await ImGuiImplWeb.Init({
+    canvas,
+    fontLoader: "freetype",
+    // ...
+});
+
+const fontBuf = await (await fetch("./seguiemj-1.35-flat.ttf")).arrayBuffer();
+
+ImGuiImplWeb.LoadFont('seguiemj-1.35-flat.ttf', new Uint8Array(fontBuf));
+const fontConfig = ImFontConfig.New();
+fontConfig.FontDataOwnedByAtlas = true;
+fontConfig.OversampleH = 0;
+fontConfig.OversampleV = 0;
+fontConfig.GlyphMaxAdvanceX = Number.MAX_VALUE;
+fontConfig.RasterizerMultiply = 1.0;
+fontConfig.RasterizerDensity = 1.0;
+fontConfig.EllipsisChar = 0;
+fontConfig.SizePixels = 12.0;
+fontConfig.FontLoaderFlags = ImGui.FreeTypeLoaderFlags.LoadColor; // Load font with color support
+ImGui.GetIO().Fonts.AddFontFromFileTTF('seguiemj-1.35-flat.ttf', 0.0, fontConfig);
+```
+
+```js
+ImGui.Begin("Font")
+ImGui.Text("😀🥪🍇✏️");
+ImGui.End();
+```
+
+<img width="196" height="115" alt="image" src="https://github.com/user-attachments/assets/90b0fc30-ec81-47a0-820b-5f488a9f8adf" />
+
 
 # INI Settings
 
