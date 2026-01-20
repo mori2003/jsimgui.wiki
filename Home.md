@@ -58,7 +58,6 @@ await ImGuiImplWeb.Init({
     device: myGPUDevice, // Required for WebGPU
     backend: "webgl", // (optional) this is most likely already inferred from the canvas
     fontLoader: "truetype", // (optional) you can choose between `truetype` and `freetype`
-    enableDemos: true, // (optional) enables the Dear ImGui demo windows.
     loaderPath: "...", // (optional) you can specify a custom path to the emscripten loader script.
 });
 ```
@@ -68,23 +67,23 @@ await ImGuiImplWeb.Init({
 Image loading and updating is done using the `ImGuiImplWeb.LoadTexture()` function. There are multiple ways to use this:
 
 ```js
-const myId = ImGuiImplWeb.LoadTexture(); // Simply get an ID. This will load an `invisible` texture.
+const myRef = ImGuiImplWeb.LoadTexture(); // Simply get an ImTextureRef. This will load an `invisible` texture.
 
-const myId = ImGuiImplWeb.LoadTexture(myHtmlImg);
+const myRef = ImGuiImplWeb.LoadTexture(myHtmlImg);
 
-const myId = ImGuiImplWeb.LoadTexture(myU8Array, { width: ..., height: ...});
+const myRef = ImGuiImplWeb.LoadTexture(myU8Array, { width: ..., height: ...});
 ```
 
 Then you can display the image like so:
 
 ```js
-ImGui.Image(new ImTextureRef(myId), new ImVec2(100, 100));
+ImGui.Image(myRef, new ImVec2(100, 100));
 ```
 
-For updating an existing image/texture, you simply pass the same `ImTextureID` to the `LoadTexture` function:
+For updating an existing image/texture, you simply pass the same `ImTextureRef` to the `LoadTexture` function:
 
 ```js
-ImGuiImplWeb.LoadTexture(myNewImg, { id: myId });
+ImGuiImplWeb.LoadTexture(myNewImg, { ref: myRef });
 ```
 
 ## Load Image using HTMLImageElement
@@ -92,13 +91,13 @@ ImGuiImplWeb.LoadTexture(myNewImg, { id: myId });
 To load an image from an `HTMLImageElement`:
 
 ```js
-const myId = ImGuiImplWeb.LoadTexture(); // Get an ID
+const myRef = ImGuiImplWeb.LoadTexture(); // Get an ID
 
 const myImg = new Image();
 myImg.src = "..." // Some URL to an image
 myImg.onload = () => {
     // When our image is loaded, we simply update our texture
-    ImGuiImplWeb.LoadTexture(myImg, { id: myId });
+    ImGuiImplWeb.LoadTexture(myImg, { ref: myRef });
 }
 ```
 
@@ -107,7 +106,7 @@ myImg.onload = () => {
 You can also pass an `Uint8Array` to the `LoadTexture` function:
 
 ```js
-const myId = ImGuiImplWeb.LoadTexture(
+const myRef = ImGuiImplWeb.LoadTexture(
     new Uint8Array([255, 0, 0, 255]),
     { width: 1, height: 1} // Need to be specified if using an array
 );
@@ -119,7 +118,7 @@ If desired it's also possible to use a custom image loading function. Use this i
 
 ```js
 ImGuiImplWeb.LoadTexture(myImg, {
-    id: myId,
+    ref: myRef,
     processFn: (data, options) => {
         const gl = context;
         const texture = ImGuiImplWeb.GetEmscriptenExports().GL.textures[options.id];
