@@ -99,8 +99,8 @@ await ImGuiImplWeb.Init({
     loaderPath: "...", // (optional) you can specify a custom path to the emscripten loader script.
 });
 ```
-
-# Images
+# Usage
+## Images
 
 Image loading and updating is done using the `ImGuiImplWeb.LoadTexture()` function. There are multiple ways to use this:
 
@@ -139,7 +139,7 @@ myImg.onload = () => {
 }
 ```
 
-## Load Image using Array
+### Load Image using Array
 
 You can also pass an `Uint8Array` to the `LoadTexture` function:
 
@@ -150,7 +150,7 @@ const myRef = ImGuiImplWeb.LoadTexture(
 );
 ```
 
-## Custom Image loading
+### Custom Image loading
 
 If desired it's also possible to use a custom image loading function. Use this if you require additional processing/filtering. Here an example with using linear filtering in WebGL:
 
@@ -175,7 +175,7 @@ ImGuiImplWeb.LoadTexture(myImg, {
 <img width="123" height="142" alt="Bildschirmfoto 2025-08-16 um 13 00 58" src="https://github.com/user-attachments/assets/12850d21-d82d-4deb-b46f-6cff8ac7c171" />
 
 
-# Fonts
+## Fonts
 
 also see: https://github.com/ocornut/imgui/blob/master/docs/FONTS.md
 
@@ -230,7 +230,7 @@ ImGui.End();
 <img width="196" height="115" alt="image" src="https://github.com/user-attachments/assets/90b0fc30-ec81-47a0-820b-5f488a9f8adf" />
 
 
-# INI Settings
+## INI Settings
 
 
 You can set callbacks for saving and loading the Dear ImGui INI settings via `ImGuiImplWeb.SetSaveIniSettingsFn` and `ImGuiImplWeb.SetLoadIniSettingsFn`. The save function will be called automatically whenever Dear ImGui wants to save changes (window resizing, closing, etc.). The load function will be called by `ImGuiImplWeb.Init`, so it should be set before that. Alternatively you can use the normal `ImGui.SaveIniSettingsToMemory` and `ImGui.LoadIniSettingsFromMemory` functions at any time.
@@ -249,9 +249,9 @@ ImGuiImplWeb.SetLoadIniSettingsFn(() => {
 await ImGuiImplWeb.Init(...);
 ```
 
-# API Notes
+## API Notes
 
-## Arrays
+### Arrays
 
 Arrays are modified in-place when passed as arguments. Single-sized arrays are also used for references:
 
@@ -262,7 +262,7 @@ const isVisible = [true];
 ImGui.Checkbox("Show Window", isVisible); // Modifies isVisible[0].
 ```
 
-## Enums
+### Enums
 
 Enums names have been shortened, e.g. `ImGuiWindowFlags_None` as `ImGui.WindowFlags.None`. They are accessible in the exported `ImGui` object.
 
