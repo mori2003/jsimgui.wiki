@@ -1,22 +1,60 @@
-Welcome to the jsimgui wiki!
+> [!NOTE]
+> If you feel this wiki is incomplete or could be improved, feel free to open an issue!
 
 # Getting Started
-
 ## Installation
 
-You can add jsimgui to your project using your favorite package manager. Packages are available on [JSR](https://jsr.io/@mori2003/jsimgui) and [npm](https://www.npmjs.com/package/@mori2003/jsimgui):
+To add the library to your project using your favorite package manager:
 
-```bash
+```sh
 npm add @mori2003/jsimgui
+```
+```sh
 bun add @mori2003/jsimgui
-deno add @mori2003/jsimgui
+```
+```sh
+deno add npm:@mori2003/jsimgui
 ```
 
-Alternatively, you can also use a CDN like [esm.sh](https://esm.sh/) to directly import it:
+Packages are available on:
+- [npm](https://www.npmjs.com/package/@mori2003/jsimgui)
+- [JSR](https://jsr.io/@mori2003/jsimgui)
+- [GitHub Packages](https://github.com/mori2003/jsimgui/pkgs/npm/jsimgui)
+
+Alternatively, you can import it directly from a CDN such as [esm.sh](https://esm.sh/) or [esm.run](https://www.jsdelivr.com/esm):
 
 ```js
 import { ImGui, ImGuiImplWeb } from "https://esm.sh/@mori2003/jsimgui";
 ```
+```js
+import { ImGui, ImGuiImplWeb } from "https://esm.run/@mori2003/jsimgui";
+```
+
+> [!TIP]
+> You can also use import aliases and maps.
+>
+> In your `package.json`, add the alias to your `dependencies` and resync the packages:
+> ```json
+>   "dependencies": {
+>     "imgui": "npm:@mori2003/jsimgui"
+>   }
+> ```
+>
+> Or, if you are using a CDN, you can add an `importmap` to your HTML:
+> ```html
+> <script type="importmap">
+> {
+>     "imports": {
+>         "imgui": "https://esm.sh/@mori2003/jsimgui"
+>     }
+> }
+> </script>
+> ```
+>
+> Then you can import it as:
+> ```ts
+> import { ImGui, ImGuiImplWeb } from "imgui";
+> ```
 
 ## Integration
 
