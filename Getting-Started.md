@@ -103,6 +103,7 @@ function frame() {
     canvas.height = canvas.clientHeight;
 
     ImGuiImplWeb.BeginRender();
+
     ImGui.Begin("My Window");
     ImGui.Text("Hello World!");
     ImGui.End();
