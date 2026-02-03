@@ -55,7 +55,7 @@ import { ImGui, ImGuiImplWeb } from "https://esm.run/@mori2003/jsimgui";
 > import { ImGui, ImGuiImplWeb } from "imgui";
 > ```
 
-## Integration
+# Integration
 
 You have to call `ImGuiImplWeb.Init(...)` before using any other functions.
 
