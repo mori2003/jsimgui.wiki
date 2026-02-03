@@ -57,46 +57,88 @@ import { ImGui, ImGuiImplWeb } from "https://esm.run/@mori2003/jsimgui";
 > import { ImGui, ImGuiImplWeb } from "imgui";
 > ```
 
-# Integration
+## Setup
+### HTML
 
-You have to call `ImGuiImplWeb.Init(...)` before using any other functions.
+Dear ImGui renders to a `<canvas>` element.
 
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                margin: 0;
+            }
+
+            canvas {
+                display: block;
+                width: 100vw;
+                height: 100vh;
+            }
+        </style>
+        <script type="module" src="main.js"></script>
+    </head>
+    <body>
+        <canvas id="imgui"></canvas>
+    </body>
+</html>
+```
+
+### JavaScript
+
+In your JavaScript, initialize the library and start the render loop.
 
 ```js
+// main.js
 import { ImGui, ImGuiImplWeb } from "@mori2003/jsimgui";
 
-await ImGuiImplWeb.Init({
-    canvas: myCanvas,
-    // device: myGPUDevice, // Required for WebGPU
-});
+const canvas = document.querySelector("#imgui");
 
-function render() {
+await ImGuiImplWeb.Init({ canvas });
+
+function frame() {
+    // Resize canvas to fit window
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+
     ImGuiImplWeb.BeginRender();
-
     ImGui.Begin("My Window");
-    ImGui.Text("Hello, world!");
+    ImGui.Text("Hello World!");
     ImGui.End();
 
-    // Render your scene...
+    ImGui.ShowDemoWindow();
+
+    // Draw your scene...
 
     ImGuiImplWeb.EndRender();
-    // ImGuiImplWeb.EndRender(myPassEncoder); passing a GPURenderPassEncoder is required for WebGPU
-
-
-    requestAnimationFrame(render);
+    requestAnimationFrame(frame);
 }
-
-requestAnimationFrame(render);
+requestAnimationFrame(frame);
 ```
 
-You can specify a few options in the `Init` function.
+> [!NOTE]
+> `ImGuiImplWeb.Init` supports additional options:
+> ```js
+> await ImGuiImplWeb.Init({
+>   canvas: myCanvas,
+>   device: myGpuDevice, // Required for WebGPU
+>   backend: "webgl2", // "webgl", "webgl2", or "webgpu"
+>   fontLoader: "truetype" // "truetype" or "freetype"
+> })
+> ```
 
-```js
-await ImGuiImplWeb.Init({
-    canvas: myCanvas,
-    device: myGPUDevice, // Required for WebGPU
-    backend: "webgl", // (optional) this is most likely already inferred from the canvas
-    fontLoader: "truetype", // (optional) you can choose between `truetype` and `freetype`
-    loaderPath: "...", // (optional) you can specify a custom path to the emscripten loader script.
-});
-```
+> [!TIP]
+> The examples use `ImGuiImplWeb` helpers (`BeginRender`/`EndRender`).
+> For more control, you can use the backend functions directly:
+> ```js
+> function frame() {
+>   ImGuiImplOpenGL3.NewFrame();
+>   ImGui.NewFrame();
+>
+>   // ...
+>
+>   ImGui.Render();
+>   ImGuiImplOpenGL3.RenderDrawData(ImGui.GetDrawData());
+> }
+> ```
