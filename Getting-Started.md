@@ -1,4 +1,5 @@
-## Installation
+# Installation
+## Package Manager
 
 To add the library to your project using your favorite package manager:
 
@@ -16,6 +17,8 @@ Packages are available on:
 - [npm](https://www.npmjs.com/package/@mori2003/jsimgui)
 - [JSR](https://jsr.io/@mori2003/jsimgui)
 - [GitHub Packages](https://github.com/mori2003/jsimgui/pkgs/npm/jsimgui)
+
+## CDN
 
 Alternatively, you can import it directly from a CDN such as [esm.sh](https://esm.sh/) or [esm.run](https://www.jsdelivr.com/esm):
 
