@@ -57,8 +57,8 @@ import { ImGui, ImGuiImplWeb } from "https://esm.run/@mori2003/jsimgui";
 > import { ImGui, ImGuiImplWeb } from "imgui";
 > ```
 
-## Setup
-### HTML
+# Setup
+## HTML
 
 Dear ImGui renders to a `<canvas>` element.
 
@@ -85,7 +85,7 @@ Dear ImGui renders to a `<canvas>` element.
 </html>
 ```
 
-### JavaScript
+## JavaScript
 
 In your JavaScript, initialize the library and start the render loop.
 
