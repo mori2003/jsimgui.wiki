@@ -29,6 +29,8 @@ import { ImGui, ImGuiImplWeb } from "https://esm.sh/@mori2003/jsimgui";
 import { ImGui, ImGuiImplWeb } from "https://esm.run/@mori2003/jsimgui";
 ```
 
+## Import Alias
+
 > [!TIP]
 > You can also use import aliases and maps.
 >
